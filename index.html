@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>38' × 115' Verdant Hub — Interactive 3D Master-Plan Walkthrough</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Loading / Entry Overlay -->
+    <div id="start-overlay" class="overlay">
+      <div class="start-card">
+        <div class="badge">38′ × 115′ MASTER PLAN • 12.5′ DRIVE-IN LANE</div>
+        <h1>Interactive 3D Architectural Walkthrough</h1>
+        <p class="subtitle">
+          Redesigned highway hub with 3 wide EV bays, dedicated ground-floor Customer Washroom,
+          12.5 ft drive-in lane, spacious Car Wash &amp; Recycling Room, Customer Parking Court,
+          lush Open Garden, and First-Floor Restaurant with Pergola Terrace.
+        </p>
+        <div class="feature-grid">
+          <div><span>WASD / Arrows</span> Move</div>
+          <div><span>Shift</span> Sprint</div>
+          <div><span>Space</span> Jump</div>
+          <div><span>Mouse</span> Look / Drag</div>
+          <div><span>1 – 6</span> Teleport to Zone</div>
+          <div><span>V</span> 1P / 3P / Orbit</div>
+          <div><span>F</span> Toggle Wash Spray</div>
+          <div><span>L</span> Day / Golden / Dusk</div>
+        </div>
+        <button id="enter-btn" class="primary-btn">Enter Walkthrough</button>
+        <button id="orbit-start-btn" class="secondary-btn">Start in Orbit View</button>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-panel top-left">
+        <div class="zone-header">
+          <span class="dot" id="zone-dot"></span>
+          <span id="zone-name">Highway / EV Plaza</span>
+        </div>
+        <div class="zone-meta">
+          <span id="floor-badge">Ground Floor (0.0 m)</span>
+          <span class="sep">•</span>
+          <span id="fps-counter">-- FPS</span>
+          <span class="sep">•</span>
+          <span id="mode-badge">First-Person</span>
+        </div>
+        <div id="pointer-hint" class="hint-pill">
+          Click scene to lock mouse • <kbd>Esc</kbd> to unlock
+        </div>
+      </div>
+
+      <div class="hud-panel top-right minimap-wrap">
+        <div class="minimap-header">
+          <span id="minimap-floor-label">MASTER GROUND PLAN</span>
+          <span class="minimap-scale">38′ × 115′</span>
+        </div>
+        <canvas id="minimap-canvas"></canvas>
+      </div>
+
+      <div class="hud-panel bottom-bar">
+        <div class="btn-group">
+          <button class="zone-btn active" data-zone="0"><kbd>1</kbd> EV Plaza</button>
+          <button class="zone-btn" data-zone="1"><kbd>2</kbd> Car Wash</button>
+          <button class="zone-btn" data-zone="2"><kbd>3</kbd> Parking</button>
+          <button class="zone-btn" data-zone="3"><kbd>4</kbd> Garden</button>
+          <button class="zone-btn" data-zone="4"><kbd>5</kbd> Restaurant</button>
+          <button class="zone-btn" data-zone="5"><kbd>6</kbd> Terrace</button>
+        </div>
+        <div class="divider"></div>
+        <div class="btn-group">
+          <button class="action-btn" id="toggle-mode-btn" title="Cycle camera mode (V)">
+            <kbd>V</kbd> <span id="mode-btn-text">1P</span>
+          </button>
+          <button class="action-btn active" id="toggle-wash-btn" title="Toggle Car Wash spray & foam (F)">
+            <kbd>F</kbd> Spray: <span id="wash-state-text">ON</span>
+          </button>
+          <button class="action-btn" id="toggle-time-btn" title="Cycle Lighting (L)">
+            <kbd>L</kbd> <span id="time-state-text">Day</span>
+          </button>
+          <button class="action-btn" id="toggle-bloom-btn" title="Toggle Post-processing Bloom (B)">
+            <kbd>B</kbd> Bloom: <span id="bloom-state-text">ON</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="crosshair" class="crosshair"></div>
+
+      <div class="hud-panel bottom-left controls-compact">
+        <div><kbd>WASD</kbd> Move <kbd>Shift</kbd> Sprint <kbd>Space</kbd> Jump</div>
+        <div><kbd>H</kbd> Hide HUD</div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

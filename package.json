@@ -1,0 +1,18 @@
+{
+  "name": "plot-walkthrough-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive photorealistic 3D architectural walkthrough of a 27' x 100' mixed-use plot (EV Charging, Car Wash, Garden, First-Floor Restaurant & Pergola Terrace)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}
